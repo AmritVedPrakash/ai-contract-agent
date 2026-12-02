@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply scroll-smooth bg-navy-950;
+  }
+
+  body {
+    @apply min-h-screen bg-navy-950 font-sans text-mist antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(214, 154, 43, 0.3);
+    color: #f4f5f6;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #24384a #03111f;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: #03111f;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #24384a;
+    border: 2px solid #03111f;
+    border-radius: 9999px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.75) sepia(0.4) saturate(2) hue-rotate(350deg);
+    cursor: pointer;
+    opacity: 0.8;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line/30 bg-navy-900 shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-200 hover:border-line/60 hover:shadow-glow;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950;
+  }
+}
